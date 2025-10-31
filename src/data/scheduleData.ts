@@ -126,7 +126,7 @@ export const scheduleData: {
       {
         title: "Hacking Ends / Submissions Due",
         date: "Sunday",
-        startTime: "12:00 PM",
+        startTime: "11:00 PM",
         endTime: "",
         icon: "clock",
         location: "CIF 4031",
