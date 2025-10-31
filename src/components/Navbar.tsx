@@ -1,8 +1,10 @@
-import { type MouseEvent } from "react";
+import { type MouseEvent, useState } from "react";
+import { Menu, X, ExternalLink } from "lucide-react";
 
 type SectionLink = {
   id: string;
   label: string;
+  external?: boolean;
 };
 
 const NAV_HEIGHT = 72;
@@ -11,16 +13,29 @@ const sectionLinks: SectionLink[] = [
   { id: "page3", label: "About" },
   { id: "page2", label: "Schedule" },
   { id: "page7", label: "Prizes" },
-  { id: "page4", label: "Apply" },
+  {
+    id: "https://cal.com/team/mtchacks-mentors",
+    label: "Mentors",
+    external: true,
+  },
   { id: "page5", label: "FAQ" },
   { id: "page6", label: "Sponsors" },
 ];
 
 export default function Navbar() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
   const handleLinkClick = (
     event: MouseEvent<HTMLAnchorElement>,
-    id: string
+    id: string,
+    external?: boolean
   ) => {
+    if (external) {
+      // External links will open normally, close mobile menu
+      setIsMenuOpen(false);
+      return;
+    }
+
     event.preventDefault();
 
     const target = document.getElementById(id);
@@ -38,20 +53,63 @@ export default function Navbar() {
     } else {
       target.scrollIntoView({ behavior: "smooth", block: "start" });
     }
+
+    // Close mobile menu after clicking a link
+    setIsMenuOpen(false);
   };
 
   return (
     <nav className="navbar" aria-label="Primary">
-      {sectionLinks.map(({ id, label }) => (
-        <a
-          key={id}
-          href={`#${id}`}
-          className="navbar-link"
-          onClick={(event) => handleLinkClick(event, id)}
-        >
-          {label}
-        </a>
-      ))}
+      {/* Desktop Navigation Links */}
+      <div className="navbar-links">
+        {sectionLinks.map(({ id, label, external }) => (
+          <a
+            key={id}
+            href={external ? id : `#${id}`}
+            className="navbar-link"
+            onClick={(event) => handleLinkClick(event, id, external)}
+            {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+          >
+            {label}
+            {external && (
+              <ExternalLink size={14} style={{ marginLeft: "6px" }} />
+            )}
+          </a>
+        ))}
+      </div>
+
+      {/* Mobile Menu Button */}
+      <button
+        className="navbar-menu-button"
+        onClick={() => setIsMenuOpen(!isMenuOpen)}
+        aria-label="Toggle menu"
+        aria-expanded={isMenuOpen}
+      >
+        {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+      </button>
+
+      {/* Mobile Navigation Menu */}
+      {isMenuOpen && (
+        <div className="navbar-mobile-menu">
+          {sectionLinks.map(({ id, label, external }) => (
+            <a
+              key={id}
+              href={external ? id : `#${id}`}
+              className="navbar-mobile-link"
+              onClick={(event) => handleLinkClick(event, id, external)}
+              {...(external && {
+                target: "_blank",
+                rel: "noopener noreferrer",
+              })}
+            >
+              {label}
+              {external && (
+                <ExternalLink size={14} style={{ marginLeft: "6px" }} />
+              )}
+            </a>
+          ))}
+        </div>
+      )}
     </nav>
   );
 }

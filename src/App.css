@@ -101,19 +101,106 @@ body {
   pointer-events: none;
 }
 
+.navbar-links {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
 .navbar-link {
   color: rgba(255, 255, 255, 0.85);
   letter-spacing: 0.16em;
   font-size: 0.8rem;
   text-decoration: none;
   pointer-events: auto;
-
   transition: color 0.2s ease;
 }
 
 .navbar-link:hover,
 .navbar-link:focus {
   color: rgba(255, 255, 255, 1);
+}
+
+.navbar-menu-button {
+  display: none;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 0.5rem;
+  color: rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(8px);
+}
+
+.navbar-menu-button:hover,
+.navbar-menu-button:focus {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.navbar-mobile-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: rgba(40, 40, 45, 0.95);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  flex-direction: column;
+  padding: 1rem 0;
+  pointer-events: auto;
+  animation: slideDown 0.2s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.navbar-mobile-link {
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: 0.12em;
+  font-size: 0.9rem;
+  text-decoration: none;
+  padding: 0.75rem 2rem;
+  transition: all 0.2s ease;
+  border-left: 3px solid transparent;
+}
+
+.navbar-mobile-link:hover,
+.navbar-mobile-link:focus {
+  color: rgba(255, 255, 255, 1);
+  background: rgba(255, 255, 255, 0.05);
+  border-left-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Mobile styles */
+@media (max-width: 768px) {
+  .navbar {
+    justify-content: flex-end;
+    padding: 1rem 1rem;
+  }
+
+  .navbar-links {
+    display: none;
+  }
+
+  .navbar-menu-button {
+    display: block;
+  }
+
+  .navbar-mobile-menu {
+    display: flex;
+  }
 }
 
 .screen {
