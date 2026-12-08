@@ -8,11 +8,28 @@ import ScreenFour from "./screens/ScreenFour";
 import ScreenFive from "./screens/ScreenFive";
 import ScreenSix from "./screens/ScreenSix";
 import ScreenSeven from "./screens/ScreenSeven";
+import ScreenMentors from "./screens/ScreenMentors";
+import RegisterPage from "./pages/RegisterPage";
 import { useViewport } from "./hooks/useViewport";
+import { EVENT } from "./config/event";
 import { Analytics } from "@vercel/analytics/react";
+
+const isRegisterPage = /^\/register\/?$/.test(window.location.pathname);
+
 function App() {
   // read viewport to trigger rerenders on size changes
   useViewport();
+
+  if (isRegisterPage) {
+    return (
+      <>
+        <Analytics />
+        <GrainyGradientBackground />
+        <RegisterPage />
+      </>
+    );
+  }
+
   return (
     <>
       <Analytics />
@@ -23,13 +40,14 @@ function App() {
         <ScreenTwo />
         <ScreenThree />
         <ScreenSeven />
+        <ScreenMentors />
         <ScreenFour />
         <ScreenFive />
         <ScreenSix />
       </div>
       <div className="follow-links">
         <a
-          href="https://www.instagram.com/mtcuiuc/"
+          href={EVENT.instagramUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="follow-link"
@@ -37,7 +55,7 @@ function App() {
           follow us
         </a>
         <a
-          href="https://github.com/yaseenhalabi/MTCHacks2025"
+          href={EVENT.githubUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="follow-link"

@@ -1,5 +1,6 @@
 import { type MouseEvent, useState } from "react";
 import { Menu, X, ExternalLink } from "lucide-react";
+import RegisterButton from "./RegisterButton";
 
 type SectionLink = {
   id: string;
@@ -10,16 +11,12 @@ type SectionLink = {
 const NAV_HEIGHT = 72;
 
 const sectionLinks: SectionLink[] = [
-  { id: "page3", label: "About" },
-  { id: "page2", label: "Schedule" },
-  { id: "page7", label: "Prizes" },
-  {
-    id: "https://cal.com/team/mtchacks-mentors",
-    label: "Mentors",
-    external: true,
-  },
-  { id: "page5", label: "FAQ" },
-  { id: "page6", label: "Sponsors" },
+  { id: "about", label: "About" },
+  { id: "schedule", label: "Schedule" },
+  { id: "prizes", label: "Prizes" },
+  { id: "mentors", label: "Mentors" },
+  { id: "faq", label: "FAQ" },
+  { id: "sponsors", label: "Sponsors" },
 ];
 
 export default function Navbar() {
@@ -78,15 +75,19 @@ export default function Navbar() {
         ))}
       </div>
 
-      {/* Mobile Menu Button */}
-      <button
-        className="navbar-menu-button"
-        onClick={() => setIsMenuOpen(!isMenuOpen)}
-        aria-label="Toggle menu"
-        aria-expanded={isMenuOpen}
-      >
-        {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-      </button>
+      <div className="navbar-actions">
+        <RegisterButton variant="compact" />
+
+        {/* Mobile Menu Button */}
+        <button
+          className="navbar-menu-button"
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          aria-label="Toggle menu"
+          aria-expanded={isMenuOpen}
+        >
+          {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
+      </div>
 
       {/* Mobile Navigation Menu */}
       {isMenuOpen && (

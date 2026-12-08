@@ -22,3 +22,12 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local environment / secrets
+.env
+.env.*
+!.env.example
+
+# Organizer exports (may contain applicant data)
+registrations-*.csv
+resumes-*/

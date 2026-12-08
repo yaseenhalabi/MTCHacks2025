@@ -3,12 +3,17 @@ import MainTitle from "../MainTitle";
 import mtchackslogo from "../assets/mtchackslogo.png";
 import { useViewport } from "../hooks/useViewport";
 import { ChevronDown } from "lucide-react";
+import RegisterButton from "../components/RegisterButton";
+import { EVENT, REGISTRATION_COPY, eventLogistics } from "../config/event";
+import { useRegistrationState } from "../registration/registrationState";
 
 export default function ScreenOne() {
-  const { width } = useViewport();
+  const { width, height } = useViewport();
   const [showArrow, setShowArrow] = useState(true);
+  const registrationState = useRegistrationState();
   const isMobile = width <= 768;
-  const logoWidth = isMobile ? width / 2 : width / 4;
+  // Leave room for the registration call to action on short screens.
+  const logoWidth = Math.min(isMobile ? width / 2 : width / 4, height * 0.55);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -34,12 +39,24 @@ export default function ScreenOne() {
   }, []);
 
   return (
-    <section id="page1" className="screen">
-      <div className="main-title-wrapper">
-        <MainTitle src={mtchackslogo} alt="mtc hacks logo" width={logoWidth} />
+    <section id="home" className="screen">
+      <div className="hero">
+        <div className="main-title-wrapper">
+          <h1 className="visually-hidden">{EVENT.name}</h1>
+          <MainTitle src={mtchackslogo} alt="mtc hacks logo" width={logoWidth} />
+        </div>
+        <div className="hero-cta">
+          {registrationState && (
+            <span className={`status-pill status-pill--${registrationState}`}>
+              {REGISTRATION_COPY[registrationState].badge}
+            </span>
+          )}
+          <p className="hero-logistics">{eventLogistics()}</p>
+          <RegisterButton />
+        </div>
       </div>
       {showArrow && (
-        <div className="scroll-indicator">
+        <div className="scroll-indicator" aria-hidden="true">
           <ChevronDown size={32} />
         </div>
       )}
