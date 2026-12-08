@@ -22,7 +22,7 @@ export default function ScreenFive() {
     <section id="faq" className="screen">
       <div className="screen-content faq-section">
         <h1>FAQ</h1>
-        <p className="faq-intro">Key details to help you plan for MTCHacks.</p>
+        <p className="faq-intro">Key details to help you plan for MTCHacks 2026.</p>
         <div className="faq-grid">
           {faqs.map(({ question, answer }, index) => {
             if (isMobile) {

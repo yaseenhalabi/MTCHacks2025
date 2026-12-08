@@ -3,7 +3,10 @@
 
 export const EVENT = {
   name: "MTCHacks",
-  /** e.g. "October 30 – November 1, 2027". null = not announced yet. */
+  year: "2026",
+  /** Name + year, used in page titles and headings. */
+  fullName: "MTCHacks 2026",
+  /** e.g. "October 30 – November 1, 2026". null = not announced yet. */
   dates: null as string | null,
   /** e.g. "CIF, University of Illinois Urbana-Champaign". null = not announced yet. */
   location: null as string | null,

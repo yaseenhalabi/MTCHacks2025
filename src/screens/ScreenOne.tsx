@@ -42,10 +42,11 @@ export default function ScreenOne() {
     <section id="home" className="screen">
       <div className="hero">
         <div className="main-title-wrapper">
-          <h1 className="visually-hidden">{EVENT.name}</h1>
+          <h1 className="visually-hidden">{EVENT.fullName}</h1>
           <MainTitle src={mtchackslogo} alt="mtc hacks logo" width={logoWidth} />
         </div>
         <div className="hero-cta">
+          <p className="hero-edition">{EVENT.year}</p>
           {registrationState && (
             <span className={`status-pill status-pill--${registrationState}`}>
               {REGISTRATION_COPY[registrationState].badge}

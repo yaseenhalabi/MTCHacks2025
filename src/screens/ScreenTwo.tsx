@@ -7,7 +7,7 @@ export default function ScreenTwo() {
         <div className="about-text">
           <h1>About</h1>
           <p className="about-paragraph">
-            MTCHacks is a Muslim-focused hackathon dedicated to solving
+            MTCHacks 2026 is a Muslim-focused hackathon dedicated to solving
             challenges faced by the modern Ummah. You do not have to be Muslim
             to participate and/or win!
             {/* Only render <br />s if not on mobile */}

@@ -34,7 +34,7 @@
 ### Separate events / years
 
 Every row has an `event_id` taken from `REGISTRATION_EVENT_ID` (for example
-`mtchacks-2027`). Only rows for the current event count toward capacity.
+`mtchacks-2026`). Only rows for the current event count toward capacity.
 **Use a new value for each hackathon.** Old rows stay in the database and
 can still be read with `--event <old id>`.
 
@@ -57,7 +57,7 @@ can still be read with `--event <old id>`.
    Variables) for Production (and Preview if you want to test there with a
    separate database):
    - `DATABASE_URL` (set automatically by Neon)
-   - `REGISTRATION_EVENT_ID`, for example `mtchacks-2027`
+   - `REGISTRATION_EVENT_ID`, for example `mtchacks-2026`
    - optional: `REGISTRATION_CONFIRMED_CAPACITY`, `REGISTRATION_WAITLIST_CAPACITY`,
      `REGISTRATION_IP_LIMIT_PER_10_MIN`, `REGISTRATION_IP_SALT`
 3. **Create the tables** once, from your computer:
@@ -83,7 +83,7 @@ npm run registrations -- export my-file.csv
 npm run registrations -- resumes                   # downloads every resume as 001-confirmed-Name.pdf …
 npm run registrations -- cancel someone@school.edu # frees their spot
 npm run registrations -- promote 3                 # promotes the next 3 waitlisted people (in order)
-npm run registrations -- stats --event mtchacks-2026   # look at a different/past event
+npm run registrations -- stats --event mtchacks-2025   # look at a different/past event
 ```
 
 Exports and resume folders contain personal data. They are git-ignored by
@@ -106,7 +106,7 @@ Everything is in the tables `registrations` and `registration_resumes`
 ```sql
 SELECT seq, status, full_name, university, email, created_at
   FROM registrations
- WHERE event_id = 'mtchacks-2027'
+ WHERE event_id = 'mtchacks-2026'
  ORDER BY seq;
 ```
 

@@ -24,7 +24,7 @@ export function getConfig(): RegistrationConfig {
   const eventId = process.env.REGISTRATION_EVENT_ID?.trim();
   if (!eventId) {
     throw new Error(
-      "REGISTRATION_EVENT_ID is not set. Set it to something like mtchacks-2027."
+      "REGISTRATION_EVENT_ID is not set. Set it to something like mtchacks-2026."
     );
   }
   return {

@@ -1,4 +1,4 @@
-# MTCHacks
+# MTCHacks 2026
 Source code for the MTCHacks website. It's a Vite + React site deployed on Vercel, with
 registration handled by Vercel Functions in `/api` and a Postgres database.
 

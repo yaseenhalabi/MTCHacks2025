@@ -4,7 +4,7 @@
 // {
 //   id: "friday",
 //   label: "Friday 10/30",
-//   date: "2027-10-30",          // used to highlight the event happening now
+//   date: "2026-10-30",          // used to highlight the event happening now
 //   items: [
 //     { title: "Opening Ceremony", startTime: "6:30 PM", endTime: "7:00 PM",
 //       icon: "flag", location: "CIF 4031" },

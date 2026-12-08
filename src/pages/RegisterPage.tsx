@@ -97,7 +97,7 @@ export default function RegisterPage() {
   const [result, setResult] = useState<RegistrationStatus | null>(null);
 
   useEffect(() => {
-    document.title = `Register · ${EVENT.name}`;
+    document.title = `Register · ${EVENT.fullName}`;
   }, []);
 
   useEffect(() => {
@@ -229,13 +229,13 @@ export default function RegisterPage() {
       <header className="register-header">
         <a className="register-back" href="/">
           <ArrowLeft size={16} aria-hidden="true" />
-          Back to {EVENT.name}
+          Back to {EVENT.fullName}
         </a>
       </header>
 
       <main className="register-main">
         <div className="register-intro">
-          <a href="/" aria-label={`${EVENT.name} home`}>
+          <a href="/" aria-label={`${EVENT.fullName} home`}>
             <img src={mtchackslogo} alt={`${EVENT.name} logo`} className="register-logo" />
           </a>
           {state && !result && (
@@ -243,6 +243,7 @@ export default function RegisterPage() {
               {REGISTRATION_COPY[state].badge}
             </span>
           )}
+          <p className="register-edition">{EVENT.fullName}</p>
           <h1>{isWaitlist ? "Join the Waitlist" : "Register"}</h1>
           <p className="register-logistics">{eventLogistics()}</p>
         </div>
