@@ -351,6 +351,12 @@
   line-height: 1.6;
 }
 
+.register-result p.register-dropout {
+  font-size: 0.85rem;
+  color: var(--text-subtle);
+  margin-top: -0.25rem;
+}
+
 .register-result-icon {
   width: 64px;
   height: 64px;

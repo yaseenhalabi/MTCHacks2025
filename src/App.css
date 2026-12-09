@@ -1091,6 +1091,14 @@ body {
   max-width: 520px;
 }
 
+.participate-dropout {
+  margin: 1.25rem 0 0;
+  max-width: 460px;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text-subtle);
+}
+
 .coming-soon {
   width: min(640px, 80vw);
   box-sizing: border-box;

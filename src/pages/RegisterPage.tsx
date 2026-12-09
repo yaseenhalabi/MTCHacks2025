@@ -262,6 +262,13 @@ export default function RegisterPage() {
                 {REGISTRATION_SUCCESS[result].title}
               </h2>
               <p>{REGISTRATION_SUCCESS[result].body}</p>
+              <p className="register-dropout">
+                {result === "confirmed" ? "Can't make it anymore? " : "No longer interested? "}
+                Email <a href={`mailto:${EVENT.contactEmail}`}>{EVENT.contactEmail}</a>{" "}
+                {result === "confirmed"
+                  ? "so we can give your spot to someone on the waitlist."
+                  : "and we'll take you off the waitlist."}
+              </p>
               <a className="register-button" href="/">
                 Back to home
               </a>
