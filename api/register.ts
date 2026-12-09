@@ -1,7 +1,7 @@
-import { getConfig, MAX_RESUME_BYTES } from "./_lib/config";
-import { getPool } from "./_lib/db";
-import { isMissingSchema, json } from "./_lib/http";
-import { clientIp, hashIp, parseRegistrationForm, register } from "./_lib/registration";
+import { getConfig, MAX_RESUME_BYTES } from "./_lib/config.js";
+import { getPool } from "./_lib/db.js";
+import { isMissingSchema, json } from "./_lib/http.js";
+import { clientIp, hashIp, parseRegistrationForm, register } from "./_lib/registration.js";
 
 // Generous allowance for the text fields + multipart overhead on top of the resume.
 const MAX_BODY_BYTES = MAX_RESUME_BYTES + 64 * 1024;

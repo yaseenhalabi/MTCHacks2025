@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import type pg from "pg";
-import { MAX_RESUME_BYTES, type RegistrationConfig } from "./config";
+import { MAX_RESUME_BYTES, type RegistrationConfig } from "./config.js";
 
 // ---------------------------------------------------------------------------
 // Registration state

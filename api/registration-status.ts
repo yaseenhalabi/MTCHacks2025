@@ -1,7 +1,7 @@
-import { getConfig } from "./_lib/config";
-import { getPool } from "./_lib/db";
-import { isMissingSchema, json } from "./_lib/http";
-import { readCounts, stateFor } from "./_lib/registration";
+import { getConfig } from "./_lib/config.js";
+import { getPool } from "./_lib/db.js";
+import { isMissingSchema, json } from "./_lib/http.js";
+import { readCounts, stateFor } from "./_lib/registration.js";
 
 // Returns only the availability state ("open" | "waitlist" | "full"),
 // never the actual counts.
