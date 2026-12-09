@@ -3,13 +3,15 @@
 
 export const EVENT = {
   name: "MTCHacks",
-  year: "2026",
+  year: "2027",
   /** Name + year, used in page titles and headings. */
-  fullName: "MTCHacks 2026",
+  get fullName() {
+    return `${this.name} ${this.year}`;
+  },
   /** e.g. "October 30 – November 1, 2026". null = not announced yet. */
-  dates: null as string | null,
+  dates: "January 15–17, 2027",
   /** e.g. "CIF, University of Illinois Urbana-Champaign". null = not announced yet. */
-  location: null as string | null,
+  location: "DePaul Lincoln Park Campus",
   /** Where people email to drop out or ask questions. */
   contactEmail: "uiucmtc@gmail.com",
   instagramUrl: "https://www.instagram.com/mtcuiuc/",
