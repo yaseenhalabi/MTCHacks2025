@@ -1,0 +1,398 @@
+.register-page {
+  position: relative;
+  z-index: 1;
+  height: 100vh;
+  height: 100dvh;
+  width: 100vw;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  text-align: left;
+  color: var(--text);
+}
+
+.register-header {
+  display: flex;
+  align-items: center;
+  padding: 1.25rem 2rem;
+}
+
+.register-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.register-back:hover,
+.register-back:focus-visible {
+  color: var(--text);
+}
+
+.register-main {
+  width: min(560px, 90vw);
+  margin: 0 auto;
+  padding: 0.5rem 0 4rem;
+}
+
+.register-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.register-logo {
+  width: min(200px, 45vw);
+  height: auto;
+}
+
+.register-intro h1 {
+  font-family: "STIX Two Text", serif;
+  font-size: clamp(2.2rem, 6vw, 3rem);
+  font-weight: 400;
+  line-height: 1.05;
+  margin: 0.25rem 0 0;
+}
+
+.register-edition {
+  margin: 0.25rem 0 -0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--sky);
+}
+
+.register-logistics {
+  margin: 0;
+  color: var(--text-subtle);
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+}
+
+.register-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2rem;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+}
+
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.register-form-note {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* Fields ------------------------------------------------------------------ */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.field label,
+.field-label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.field-tag {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sky);
+  background: rgba(143, 184, 255, 0.12);
+  border: 1px solid rgba(143, 184, 255, 0.28);
+  vertical-align: middle;
+}
+
+.field-tag--optional {
+  color: var(--text-subtle);
+  background: transparent;
+  border-color: var(--border);
+}
+
+.field-hint {
+  margin: -0.15rem 0 0.1rem;
+  color: var(--text-subtle);
+  font-size: 0.82rem;
+}
+
+.field input[type="text"],
+.field input[type="email"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.8rem 1rem;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--text);
+  background: rgba(5, 12, 30, 0.55);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field input[type="text"]:hover,
+.field input[type="email"]:hover {
+  border-color: rgba(170, 200, 255, 0.45);
+}
+
+.field input:focus-visible {
+  outline: none;
+  border-color: var(--sky);
+  box-shadow: 0 0 0 3px rgba(143, 184, 255, 0.3);
+}
+
+.field--invalid input[type="text"],
+.field--invalid input[type="email"] {
+  border-color: var(--danger);
+}
+
+.field--invalid input:focus-visible {
+  box-shadow: 0 0 0 3px rgba(255, 143, 143, 0.28);
+}
+
+.field-error {
+  margin: 0;
+  color: var(--danger);
+  font-size: 0.84rem;
+}
+
+/* Resume upload -------------------------------------------------------------- */
+
+.file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.field .file-button {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.15rem;
+  border-radius: 12px;
+  border: 1px dashed rgba(170, 200, 255, 0.45);
+  background: rgba(5, 12, 30, 0.35);
+  color: var(--text);
+  font-weight: 500;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.field .file-button:hover {
+  background: var(--surface-strong);
+  border-color: var(--sky);
+}
+
+.file-input:focus-visible + .file-button {
+  outline: none;
+  border-color: var(--sky);
+  box-shadow: 0 0 0 3px rgba(143, 184, 255, 0.3);
+}
+
+.file-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 12px;
+  background: rgba(5, 12, 30, 0.45);
+  border: 1px solid var(--border-strong);
+  color: var(--sky);
+}
+
+.file-chip-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.file-chip-name {
+  color: var(--text);
+  font-size: 0.92rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-chip-size {
+  color: var(--text-subtle);
+  font-size: 0.78rem;
+}
+
+.file-action {
+  padding: 0.35rem 0.7rem;
+  font-size: 0.8rem;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  color: var(--text-muted);
+}
+
+.file-action:hover:not(:disabled),
+.file-action:focus-visible {
+  color: var(--text);
+  border-color: var(--sky);
+}
+
+/* Errors, submit, results ------------------------------------------------------ */
+
+.form-error {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background: rgba(255, 110, 110, 0.1);
+  border: 1px solid rgba(255, 143, 143, 0.4);
+  color: #ffd2d2;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.form-error svg {
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+  color: var(--danger);
+}
+
+.form-error:focus {
+  outline: 2px solid var(--danger);
+  outline-offset: 2px;
+}
+
+.register-submit {
+  width: 100%;
+  justify-content: center;
+  margin-top: 0.25rem;
+  padding: 0.9rem 1.5rem;
+  font-size: 0.95rem;
+}
+
+.register-submit:disabled {
+  cursor: progress;
+  opacity: 0.75;
+}
+
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hp-field {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.register-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+  padding: 1rem 0 0.5rem;
+}
+
+.register-result h2 {
+  margin: 0.25rem 0 0;
+  font-family: "STIX Two Text", serif;
+  font-weight: 400;
+  font-size: 2rem;
+  line-height: 1.15;
+}
+
+.register-result h2:focus {
+  outline: none;
+}
+
+.register-result p {
+  margin: 0 0 0.75rem;
+  max-width: 400px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.register-result-icon {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(123, 224, 176, 0.12);
+  color: var(--success);
+}
+
+.register-result-icon--waitlisted {
+  background: rgba(245, 196, 81, 0.12);
+  color: var(--gold);
+}
+
+.register-result-icon--full {
+  background: var(--surface-strong);
+  color: var(--sky);
+}
+
+@media (max-width: 600px) {
+  .register-header {
+    padding: 1rem 1.25rem;
+  }
+
+  .register-card {
+    padding: 1.4rem 1.15rem;
+    border-radius: 16px;
+  }
+
+  .file-chip {
+    flex-wrap: wrap;
+  }
+
+  .file-chip-text {
+    flex-basis: calc(100% - 2.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation-duration: 2.5s;
+  }
+}

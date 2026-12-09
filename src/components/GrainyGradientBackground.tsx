@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef } from "react";
+import { BACKGROUND_GRADIENT } from "../theme";
 
 type RGB = { r: number; g: number; b: number };
 
@@ -242,7 +243,7 @@ function makePalette(colors: string[]): (t: number) => RGB {
 }
 
 export default function GrainyGradientBackground({
-  colors = ["#141414", "#141313", "#1c1c1c", "#4f4f4f"],
+  colors = BACKGROUND_GRADIENT,
   amplitude = 60,
   scale = 820,
   speed = 0.18,

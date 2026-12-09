@@ -1,36 +1,6 @@
 import { useEffect, useState } from "react";
 import { useViewport } from "../hooks/useViewport";
-
-const faqs = [
-  {
-    question: "Who can join?",
-    answer: "Any university student, regardless of major or skill level.",
-  },
-  {
-    question: "Do I need to know how to code?",
-    answer:
-      "Not at all, MTCHacks is for everyone. Coders, designers, storytellers, and big thinkers from any background are welcome.",
-  },
-  {
-    question: "Do I need a team?",
-    answer:
-      "You can work solo or with a team of up to 4. Don't have one yet? We'll help you find teammates at the kickoff.",
-  },
-  {
-    question: "What do I need to submit?",
-    answer: "A demo, prototype, or pitch submitted by Sunday.",
-  },
-  {
-    question: "I'm coming from out of town and need a place to stay.",
-    answer:
-      "Check out these accommodations: IHotel, TownePlace Suites (Champaign), Holiday Inn Champaign",
-  },
-  {
-    question: "What can I expect?",
-    answer:
-      "A weekend of hacking, learning, mentorship, and fun capped off with demos, prizes, and most importantly, free food + free swag.",
-  },
-];
+import { faqs } from "../data/faq";
 
 export default function ScreenFive() {
   const { width } = useViewport();
@@ -49,10 +19,10 @@ export default function ScreenFive() {
   };
 
   return (
-    <section id="page5" className="screen">
+    <section id="faq" className="screen">
       <div className="screen-content faq-section">
         <h1>FAQ</h1>
-        <p className="faq-intro">Key details to help you plan for MTCHacks.</p>
+        <p className="faq-intro">Key details to help you plan for MTCHacks 2026.</p>
         <div className="faq-grid">
           {faqs.map(({ question, answer }, index) => {
             if (isMobile) {
