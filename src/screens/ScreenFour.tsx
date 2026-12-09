@@ -1,5 +1,5 @@
 import RegisterButton from "../components/RegisterButton";
-import { REGISTRATION_COPY } from "../config/event";
+import { EVENT, REGISTRATION_COPY } from "../config/event";
 import { useRegistrationState } from "../registration/registrationState";
 
 export default function ScreenFour() {
@@ -19,6 +19,11 @@ export default function ScreenFour() {
             : "Spots are first-come, first-served."}
         </p>
         <RegisterButton />
+        <p className="participate-dropout">
+          Already registered and can't make it? Email{" "}
+          <a href={`mailto:${EVENT.contactEmail}`}>{EVENT.contactEmail}</a> so we
+          can give your spot to someone on the waitlist.
+        </p>
       </div>
     </section>
   );

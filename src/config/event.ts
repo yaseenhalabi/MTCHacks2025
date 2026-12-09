@@ -10,6 +10,8 @@ export const EVENT = {
   dates: null as string | null,
   /** e.g. "CIF, University of Illinois Urbana-Champaign". null = not announced yet. */
   location: null as string | null,
+  /** Where people email to drop out or ask questions. */
+  contactEmail: "uiucmtc@gmail.com",
   instagramUrl: "https://www.instagram.com/mtcuiuc/",
   githubUrl: "https://github.com/yaseenhalabi/MTCHacks2025",
 };
